@@ -43,3 +43,7 @@
 - Nueva versión del manual de recetas para staff (`OysterShack_TrainingManual_2026_Nov.pdf`, 47 págs): mismo formato de junio, foto de referencia del Recipe Hub en 33 de 41 recetas, precios de Clover del 19 nov, índice y referencia rápida rehecha.
 - 4 recetas nuevas (Crab Cakes, Stone Crab Claws, Jonah Crab Claws, Whole Branzino) con cantidades por confirmar con cocina.
 - Nuevo `conocimiento/training/recipe-training-manual.md` (estado y pendientes) y generador en `agentes/manual-recetas/`.
+
+## 2026-12-01 · platos removidos
+- Clover MCP: herramienta `removed_items` (voids + refunds de línea, con quién quitó, quién aprobó, razón y mesa).
+- TOS Stats: pestaña Removidos (hoy, ayer, esta semana, semana pasada; por plato y por empleado; % de las ventas; aviso cuando hoy se quita un plato de $25+), línea en Cierre de ayer y herramienta `platos_removidos` en Shacky.
