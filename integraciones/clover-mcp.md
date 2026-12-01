@@ -20,7 +20,7 @@
 ## Cambios
 - 17 nov 2026: nueva herramienta `daily_closeout` para el cierre diario; el reporte diario la usa en la sección 4.
 - 18 nov 2026: nueva herramienta `cash_log` (endpoint `/cash_events`). Cuadre de caja: `daily_closeout.cash.expected_in_drawer` − `cash_log.cash_removed` + `cash_log.cash_added`. Si da 401/403, al token le falta permiso de lectura de cash/pagos.
-- 1 dic 2026: nueva herramienta `removed_items` (endpoint `/voided_line_items`, filtro `deletedTime`; intenta `deleteType=ALL` y cae a sin filtro/expand si Clover da 400). Junta voids y refunds de línea por día, plato, empleado y razón. La usa la pestaña Removidos de TOS Stats. Montos = precio × cantidad, sin modificadores, IVU ni propina. Pendiente: probar con datos reales una vez se reconecte el conector (la respuesta trae `clover_fields` para revisar qué campos manda Clover).
+- 1 dic 2026: nueva herramienta `removed_items` (endpoint `/voided_line_items`, filtro `deletedTime`; intenta `deleteType=ALL` y cae a sin filtro/expand si Clover da 400). Junta voids y refunds de línea por día, plato, empleado y razón. La usa la pestaña Removidos de TOS Stats. Montos = precio × cantidad, sin modificadores, IVU ni propina. Probado 1 dic 2026: refunds OK; voids NO — `/voided_line_items` devuelve 400 "Account not found" con el API token de merchant (Clover no soporta ese endpoint con merchant tokens; funciona con token OAuth de una app). Para ver voids hace falta una app de Clover con OAuth. Mientras tanto la herramienta devuelve los refunds y `voids_error`.
 
 ## Trampas conocidas
 - `open_unpaid` de `daily_sales_tips` sigue dando un conteo incorrecto: no usar; las abiertas salen de `search_orders`.
